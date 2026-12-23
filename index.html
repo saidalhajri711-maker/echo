@@ -117,7 +117,7 @@ function build(){
   n.delay.connect(n.echo).connect(n.lim);n.delay.connect(n.conv);
   n.lim.threshold.value=-6;n.lim.ratio.value=20;n.lim.attack.value=.003;
   n.lim.connect(n.an).connect(ctx.destination);
-  ctx.createMediaElementSource($('player')).connect(n.music).connect(n.lim);
+  ctx.createMediaElementSource($('player')).connect(n.music).connect(n.high);
   n.conv.buffer=impulse(ROOMS[room][1],ROOMS[room][2]);
   apply();draw();
 }
